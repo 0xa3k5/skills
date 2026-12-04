@@ -29,7 +29,7 @@ A PR description answers two questions: why does this exist, and what does a use
 
 ## Title
 
-Conventional commit, lowercase, written as what changes for the user. When the repo's merged PRs use another style, follow theirs.
+Conventional commit, lowercase, written as what changes for the user. Always, even when the repo's other PRs use another style.
 
 ```
 feat(ampdb-app): add namespace pages
