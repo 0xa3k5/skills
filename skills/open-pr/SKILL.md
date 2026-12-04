@@ -19,15 +19,17 @@ A PR description answers two questions: why does this exist, and what does a use
 
 ## Before opening
 
-1. Read the full diff against the base. Drop what adds code without adding much.
-2. Run the repo's checks and tests. Run the change in the real app when it has UI.
-3. Pick the base. A PR that builds on an open PR is stacked on it: say "Stacked on #123" in the first lines.
-4. Check that every commit is signed if the repo requires it. `git commit` signs with `commit.gpgsign`. `git commit-tree` does not.
-5. Open as a draft when it can't merge yet, such as a preview dependency or an open stack.
+1. Check that it should be a PR at all. A prototype never gets one, see `prototype-first`.
+2. Read the full diff against the base. Drop what adds code without adding much.
+3. Run the repo's checks and tests. Run the change in the real app when it has UI.
+4. Pick the base. A PR that builds on an open PR is stacked on it: say "Stacked on #123" in the first lines.
+5. Check that every commit is signed if the repo requires it. `git commit` signs with `commit.gpgsign`. `git commit-tree` does not.
+6. Read the repo's PR template, if it has one, and fit the body below into its sections.
+7. Open as a draft when it can't merge yet, such as a preview dependency or an open stack.
 
 ## Title
 
-Conventional commit, lowercase, written as what changes for the user:
+Conventional commit, lowercase, written as what changes for the user. When the repo's merged PRs use another style, follow theirs.
 
 ```
 feat(ampdb-app): add namespace pages
@@ -76,6 +78,10 @@ How each part reads in my PRs:
 - Before and after: label them "previous:" and "now:".
 - Light and dark: a two-column table.
 - `gh` can't upload images. Leave an HTML comment that names each screenshot, `<!-- home page cards, a result by category -->`, and hand me the files so I can drop them in.
+
+## Updating a PR
+
+When review changes the code, rewrite the description to match what the PR does now. Reviewers read the description before the diff, so a stale one sends them looking for code that is gone.
 
 ## Small fixes
 
