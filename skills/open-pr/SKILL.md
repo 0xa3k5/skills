@@ -22,7 +22,7 @@ A PR description answers two questions: why does this exist, and what does a use
 1. Check that it should be a PR at all. A prototype never gets one, see `prototype-first`.
 2. Read the full diff against the base. Drop what adds code without adding much.
 3. Run the repo's checks and tests. Run the change in the real app when it has UI.
-4. Pick the base. A PR that builds on an open PR is stacked on it: say "Stacked on #123" in the first lines.
+4. Pick the base. Unrelated work goes off `main`. One piece of work that needs more than one PR is a stack, see [Stacks](#stacks).
 5. Check that every commit is signed if the repo requires it. `git commit` signs with `commit.gpgsign`. `git commit-tree` does not.
 6. Read the repo's PR template, if it has one, and fit the body below into its sections.
 7. Open as a draft when it can't merge yet, such as a preview dependency or an open stack.
@@ -43,7 +43,7 @@ Use only the parts the PR needs, in this order:
 ```markdown
 <the problem before, and what this PR does about it. one or two sentences.>
 
-<"Stacked on #123." / "fixes #208" / link to the Slack thread, when there is one.>
+<the stack, when the PR is in one. "fixes #208" / link to the Slack thread, when there is one.>
 
 - **<Part>.** <what the user gets>
 - **<Part>.** <what the user gets>
@@ -78,6 +78,27 @@ How each part reads in my PRs:
 - Before and after: label them "previous:" and "now:".
 - Light and dark: a two-column table.
 - `gh` can't upload images. Leave an HTML comment that names each screenshot, `<!-- home page cards, a result by category -->`, and hand me the files so I can drop them in.
+
+## Stacks
+
+When one piece of work needs more than one PR, stack them so each one is small enough to review on its own.
+
+1. The first PR targets `main`. Each next PR branches from the branch of the PR below it and targets that branch: `gh pr create --base <previous-branch>`. Its diff then shows only its own change.
+2. Each PR in the stack lists the whole stack near the top of its body, with links, and marks itself:
+
+   ```markdown
+   Stack:
+   1. #120 add the namespace route
+   2. **#121 add namespace pages** (this PR)
+   3. #122 link namespaces from the breadcrumbs
+   ```
+
+   Update the list on every PR in the stack when a PR is added or dropped.
+3. When a lower PR changes, rebase each PR above it onto the new head of the one below, in order, and push with `--force-with-lease`.
+4. When the bottom PR merges, retarget the next PR to `main` with `gh pr edit <number> --base main`. Then rebase it with `git rebase --onto main <merged-branch>`, so a squash merge doesn't bring the merged commits back into its diff.
+5. Every PR above the bottom one stays a draft until the PR below it merges.
+
+A stack is for one piece of work split up for review. Unrelated changes still get their own PRs off `main`, even when they come up during the same work.
 
 ## Updating a PR
 
